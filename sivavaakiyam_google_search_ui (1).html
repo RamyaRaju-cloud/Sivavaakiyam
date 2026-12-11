@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sivavaakiyam (சிவவாக்கியர் பாடல்) — Search</title>
+  <!-- Google Fonts: Inter, Roboto, Noto Sans Tamil, and Noto Serif Tamil -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Serif+Tamil:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Roboto', 'system-ui', 'sans-serif'],
+            tamil: ['"Noto Sans Tamil"', 'Inter', 'sans-serif'],
+            tamilSerif: ['"Noto Serif Tamil"', '"Noto Sans Tamil"', 'serif'],
+          },
+          colors: {
+            gBlue: '#4285F4',
+            gRed: '#EA4335',
+            gYellow: '#FBBC05',
+            gGreen: '#34A853',
+            gLink: '#1a0dab',
+            gLinkDark: '#8ab4f8',
+            gDarkBg: '#202124',
+            gDarkSurface: '#303134',
+            gDarkBorder: '#3c4043',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Custom scrollbar for horizontal tabs on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Highlight pulse when jumping to a verse */
+    @keyframes highlightPulse {
+      0% { box-shadow: 0 0 0 0 rgba(66, 133, 244, 0.45); }
+      70% { box-shadow: 0 0 0 10px rgba(66, 133, 244, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(66, 133, 244, 0); }
+    }
+    .verse-highlight {
+      animation: highlightPulse 1.4s ease-out;
+    }
+  </style>
+</head>
+<body class="bg-white text-[#202124] dark:bg-gDarkBg dark:text-[#e8eaed] font-sans antialiased transition-colors duration-200 min-h-screen flex flex-col">
+
+  <!-- Sticky Google Search Header -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-gDarkBg/95 backdrop-blur-sm border-b border-gray-200 dark:border-gDarkBorder">
+    <div class="max-w-[1160px] mx-auto px-4 sm:px-6 pt-4 pb-0">
+      <!-- Top Row: Wordmark, Search Input, Utility Controls -->
+      <div class="flex flex-col md:flex-row md:items-center gap-3 md:gap-6">
+        <!-- Colorful Google-inspired Wordmark + Mobile Actions -->
+        <div class="flex items-center justify-between md:justify-start shrink-0">
+          <a href="#top" id="logoResetBtn" class="text-[24px] sm:text-[26px] font-bold tracking-tight select-none flex items-center" title="Sivavaakiyam Home">
+            <span class="text-gBlue">S</span><span class="text-gRed">i</span><span class="text-gYellow">v</span><span class="text-gBlue">a</span><span class="text-gGreen">v</span><span class="text-gRed">a</span><span class="text-gBlue">a</span><span class="text-gYellow">k</span><span class="text-gBlue">i</span><span class="text-gGreen">y</span><span class="text-gRed">a</span><span class="text-gBlue">m</span>
+          </a>
+
+          <!-- Mobile Utility Buttons -->
+          <div class="flex items-center gap-2 md:hidden">
+            <button
+              id="bookmarkFilterBtnMobile"
+              type="button"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border border-gray-200 dark:border-gDarkBorder bg-gray-50 dark:bg-gDarkSurface text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-[#3c4043] transition"
+              title="Toggle Bookmarked Verses"
+            >
+              <svg class="w-4 h-4 text-gBlue" fill="currentColor" viewBox="0 0 24 24"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>
+              <span class="bookmark-count">0</span>
+            </button>
+            <button
+              id="darkModeBtnMobile"
+              type="button"
+              class="p-2 rounded-full border border-gray-200 dark:border-gDarkBorder bg-gray-50 dark:bg-gDarkSurface text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-[#3c4043] transition"
+              aria-label="Toggle Dark Mode"
+            >
+              <svg class="w-4 h-4 hidden dark:block text-gYellow" fill="currentColor" viewBox="0 0 24 24"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58a.996.996 0 00-1.41 0 .996.996 0 000 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37a.996.996 0 00-1.41 0 .996.996 0 000 1.41l1.06 1.06c.39.39 1.03.39 1.41 0a.996.996 0 000-1.41l-1.06-1.06zm1.06-10.96a.996.996 0 000-1.41.996.996 0 00-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36a.996.996 0 000-1.41.996.996 0 00-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/></svg>
+              <svg class="w-4 h-4 block dark:hidden text-gray-600" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3a9 9 0 109 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 01-4.4 2.26 5.403 5.403 0 01-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Classic Rounded Pill Search Input -->
+        <div class="flex-1 max-w-[660px]">
+          <div class="relative flex items-center w-full rounded-full bg-white dark:bg-gDarkSurface border border-gray-200 dark:border-gDarkBorder shadow-sm hover:shadow-md focus-within:shadow-md transition-shadow px-4 py-2.5">
+            <svg class="w-5 h-5 text-gray-400 dark:text-gray-400 mr-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
+            </svg>
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Search Tamil verse, English text, meaning, or verse number..."
+              class="w-full bg-transparent text-sm sm:text-base text-[#202124] dark:text-[#e8eaed] placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none font-sans"
+              autocomplete="off"
+            />
+            <button
+              id="clearSearchBtn"
+              type="button"
+              class="hidden ml-2 p-1 rounded-full text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 focus:outline-none"
+              aria-label="Clear search"
+              title="Clear search"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Desktop Utility Controls: Bookmark Counter + Dark Mode Switch -->
+        <div class="hidden md:flex items-center gap-3 ml-auto shrink-0">
+          <button
+            id="bookmarkFilterBtn"
+            type="button"
+            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-sm font-medium border border-gray-200 dark:border-gDarkBorder bg-gray-50 dark:bg-gDarkSurface text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-[#3c4043] transition"
+            title="Show only bookmarked verses"
+          >
+            <svg class="w-4 h-4 text-gBlue" fill="currentColor" viewBox="0 0 24 24"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>
+            <span>Saved</span>
+            <span class="bookmark-count inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-semibold rounded-full bg-gBlue/15 text-gBlue dark:bg-gBlue/25 dark:text-gLinkDark">0</span>
+          </button>
+
+          <button
+            id="darkModeBtn"
+            type="button"
+            class="p-2.5 rounded-full border border-gray-200 dark:border-gDarkBorder bg-gray-50 dark:bg-gDarkSurface text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-[#3c4043] transition"
+            aria-label="Toggle Dark Mode"
+            title="Toggle Light / Dark Mode"
+          >
+            <svg class="w-5 h-5 hidden dark:block text-gYellow" fill="currentColor" viewBox="0 0 24 24"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58a.996.996 0 00-1.41 0 .996.996 0 000 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37a.996.996 0 00-1.41 0 .996.996 0 000 1.41l1.06 1.06c.39.39 1.03.39 1.41 0a.996.996 0 000-1.41l-1.06-1.06zm1.06-10.96a.996.996 0 000-1.41.996.996 0 00-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36a.996.996 0 000-1.41.996.996 0 00-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/></svg>
+            <svg class="w-5 h-5 block dark:hidden text-gray-600" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3a9 9 0 109 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 01-4.4 2.26 5.403 5.403 0 01-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search Filter Tabs with Active Blue Underline -->
+      <nav aria-label="Verse Categories" class="mt-3 md:ml-[184px] flex items-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar">
+        <button data-category="All" class="tab-btn active shrink-0 px-3 py-2.5 text-sm font-medium border-b-[3px] border-gBlue text-gBlue dark:text-gLinkDark transition">
+          All (<span class="cat-count" data-cat-count="All">20</span>)
+        </button>
+        <button data-category="Jnana (ஞானம்)" class="tab-btn shrink-0 px-3 py-2.5 text-sm font-medium border-b-[3px] border-transparent text-gray-600 dark:text-gray-400 hover:text-[#202124] dark:hover:text-gray-200 transition font-tamil">
+          Jnana (ஞானம்) <span class="text-xs opacity-75">(<span class="cat-count" data-cat-count="Jnana (ஞானம்)">0</span>)</span>
+        </button>
+        <button data-category="Yoga (யோகம்)" class="tab-btn shrink-0 px-3 py-2.5 text-sm font-medium border-b-[3px] border-transparent text-gray-600 dark:text-gray-400 hover:text-[#202124] dark:hover:text-gray-200 transition font-tamil">
+          Yoga (யோகம்) <span class="text-xs opacity-75">(<span class="cat-count" data-cat-count="Yoga (யோகம்)">0</span>)</span>
+        </button>
+        <button data-category="Akshara & Shiva" class="tab-btn shrink-0 px-3 py-2.5 text-sm font-medium border-b-[3px] border-transparent text-gray-600 dark:text-gray-400 hover:text-[#202124] dark:hover:text-gray-200 transition">
+          Akshara &amp; Shiva <span class="text-xs opacity-75">(<span class="cat-count" data-cat-count="Akshara & Shiva">0</span>)</span>
+        </button>
+        <button data-category="Life & Rituals" class="tab-btn shrink-0 px-3 py-2.5 text-sm font-medium border-b-[3px] border-transparent text-gray-600 dark:text-gray-400 hover:text-[#202124] dark:hover:text-gray-200 transition">
+          Life &amp; Rituals <span class="text-xs opacity-75">(<span class="cat-count" data-cat-count="Life & Rituals">0</span>)</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main id="top" class="flex-1 w-full max-w-[1160px] mx-auto px-4 sm:px-6 pt-3 pb-12">
+    <!-- Classic Google Results Stats Line -->
+    <div id="resultsStats" class="text-[13px] text-[#70757a] dark:text-[#9aa0a6] mb-5 md:ml-[184px]">
+      Page 1 (Verses 1–10) of 20 verses (0.14 seconds) &bull; Sivavaakiyam (1953 Edition)
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main id="top" class="flex-1 w-full max-w-[1160px] mx-auto px-4 sm:px-6 pt-3 pb-12">
+    <!-- Classic Google Results Stats Line -->
+    <div id="resultsStats" class="text-[13px] text-[#70757a] dark:text-[#9aa0a6] mb-5 md:ml-[184px]">
+      About 10 verses (0.18 seconds) &bull; Sivavaakiyam (1953 Edition)
+    </div>
+
+    <!-- Two-Column Desktop Layout (Responsive Single-Column on Mobile) -->
+    <div class="flex flex-col lg:flex-row items-start gap-8 md:ml-[184px] lg:ml-0">
+      <!-- Left Column: Search Results (10 Verses) -->
+      <section class="w-full lg:max-w-[680px] space-y-6" aria-label="Sivavaakiyam Verses">
+        <div id="versesContainer" class="space-y-6">
+          <!-- Verse cards rendered dynamically by JS -->
+        </div>
+
+        <!-- Empty / No Matching Verses State -->
+        <div id="emptyState" class="hidden rounded-2xl border border-gray-200 dark:border-gDarkBorder bg-gray-50 dark:bg-gDarkSurface/60 p-8 text-center">
+          <div class="mx-auto w-12 h-12 rounded-full bg-gBlue/10 text-gBlue flex items-center justify-center mb-3">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-medium text-[#202124] dark:text-[#e8eaed] mb-1">No matching verses found</h3>
+          <p class="text-sm text-gray-600 dark:text-gray-400 mb-4">
+            Try searching for keywords like <span class="font-medium">"Five Letters"</span>, <span class="font-medium">"Light"</span>, <span class="font-medium">"Maya"</span>, or a Tamil word like <span class="font-tamil font-medium">"சோதி"</span>.
+          </p>
+          <button
+            id="resetFiltersBtn"
+            type="button"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gBlue text-white text-sm font-medium hover:bg-blue-600 transition"
+          >
+            Reset Search &amp; Filters
+          </button>
+        </div>
+
+        <!-- Classic Google-Style Pagination Banner -->
+        <div id="paginationBanner" class="pt-6 pb-2 flex flex-col items-center justify-center border-t border-gray-200 dark:border-gDarkBorder">
+          <div class="text-2xl sm:text-3xl font-bold tracking-widest select-none mb-3" aria-label="Sivavaakiyam Pagination">
+            <span class="text-gBlue">S</span><span class="text-gRed">i</span><span class="text-gYellow">v</span><span class="text-gBlue">a</span><span class="text-gGreen">v</span><span class="text-gRed">a</span><span class="text-gBlue">a</span><span class="text-gYellow">k</span><span class="text-gBlue">i</span><span class="text-gGreen">y</span><span class="text-gRed">a</span><span class="text-gBlue">m</span>
+          </div>
+          <div id="paginationControls" class="flex items-center gap-2 text-sm">
+            <!-- Rendered dynamically by JS -->
+          </div>
+          <div id="paginationSubtext" class="mt-2 text-xs text-[#70757a] dark:text-[#9aa0a6]">
+            Page 1 of 2 &mdash; Showing Verses 1–10
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Google Knowledge Panel (~340px) -->
+      <aside class="w-full lg:w-[340px] shrink-0 space-y-5 lg:sticky lg:top-[124px]" aria-label="Knowledge Panel">
+        <!-- Main Knowledge Panel Card -->
+        <div class="rounded-2xl border border-gray-200 dark:border-gDarkBorder bg-white dark:bg-[#28292c] overflow-hidden shadow-sm">
+          <!-- Panel Header -->
+          <div class="p-5 border-b border-gray-200 dark:border-gDarkBorder bg-gradient-to-br from-blue-50/70 via-white to-amber-50/40 dark:from-[#303134] dark:via-[#28292c] dark:to-[#28292c]">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h2 class="text-xl font-semibold text-[#202124] dark:text-[#e8eaed] leading-snug">
+                  Sivavaakiyam
+                </h2>
+                <p class="font-tamil text-base font-medium text-gray-700 dark:text-gray-300 mt-0.5">
+                  சிவவாக்கியர் பாடல்
+                </p>
+                <p class="text-xs text-[#70757a] dark:text-[#9aa0a6] mt-1">
+                  Tamil Siddhar Philosophical Text
+                </p>
+              </div>
+              <div class="w-11 h-11 rounded-xl bg-gBlue/10 dark:bg-gBlue/20 text-gBlue dark:text-gLinkDark flex items-center justify-center font-tamil font-bold text-lg shrink-0">
+                சிவ
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel Description & Metadata -->
+          <div class="p-5 space-y-4">
+            <p class="text-[13.5px] leading-relaxed text-[#4d5156] dark:text-[#bdc1c6]">
+              <em>Sivavaakiyam</em> is a celebrated Tamil Siddhar philosophical work attributed to the mystic poet Sivavaakiyar. Its verses challenge hollow ritualism and urge direct inner realization of the Supreme Light through Jnana, Yoga, and the sacred Panchakshara.
+            </p>
+
+            <!-- Metadata Rows -->
+            <dl class="space-y-2.5 text-[13px] border-t border-gray-100 dark:border-gDarkBorder pt-3.5">
+              <div class="flex justify-between gap-3">
+                <dt class="font-medium text-[#202124] dark:text-[#e8eaed] shrink-0">Author</dt>
+                <dd class="text-right text-[#4d5156] dark:text-[#bdc1c6] font-tamil">Sivavaakiyar (சிவவாக்கியர்)</dd>
+              </div>
+              <div class="flex justify-between gap-3">
+                <dt class="font-medium text-[#202124] dark:text-[#e8eaed] shrink-0">Commentary</dt>
+                <dd class="text-right text-[#4d5156] dark:text-[#bdc1c6]">Ma. Vadivelu Mudaliyar</dd>
+              </div>
+              <div class="flex justify-between gap-3">
+                <dt class="font-medium text-[#202124] dark:text-[#e8eaed] shrink-0">Edition</dt>
+                <dd class="text-right text-[#4d5156] dark:text-[#bdc1c6]">B. Rathina Nayakar &amp; Sons, Chennai, 1953</dd>
+              </div>
+              <div class="flex justify-between gap-3">
+                <dt class="font-medium text-[#202124] dark:text-[#e8eaed] shrink-0">Verses Loaded</dt>
+                <dd class="text-right text-[#4d5156] dark:text-[#bdc1c6]">1–20 (2 Pages)</dd>
+              </div>
+            </dl>
+
+            <!-- Quick Jump to Verse Pill Grid -->
+            <div class="border-t border-gray-100 dark:border-gDarkBorder pt-4">
+              <div class="flex items-center justify-between mb-2.5">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-[#70757a] dark:text-[#9aa0a6]">
+                  Quick Jump to Verse
+                </h3>
+                <span class="text-[11px] text-[#70757a] dark:text-[#9aa0a6]">1–20</span>
+              </div>
+              <div id="quickJumpGrid" class="grid grid-cols-5 gap-2">
+                <!-- Pills 1-20 rendered via JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- "People Also Ask" Accordion -->
+        <div class="rounded-2xl border border-gray-200 dark:border-gDarkBorder bg-white dark:bg-[#28292c] overflow-hidden shadow-sm">
+          <div class="px-5 py-3.5 border-b border-gray-200 dark:border-gDarkBorder">
+            <h3 class="text-base font-medium text-[#202124] dark:text-[#e8eaed]">People also ask</h3>
+          </div>
+          <div class="divide-y divide-gray-200 dark:divide-gDarkBorder">
+            <!-- Q1 -->
+            <div class="paa-item">
+              <button type="button" class="paa-trigger w-full px-5 py-3.5 text-left flex items-center justify-between gap-3 text-[13.5px] font-medium text-[#202124] dark:text-[#e8eaed] hover:bg-gray-50 dark:hover:bg-gDarkSurface/60 transition">
+                <span>Who was Sivavaakiyar?</span>
+                <svg class="paa-chevron w-4 h-4 text-gray-500 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+              <div class="paa-content hidden px-5 pb-4 text-[13px] leading-relaxed text-[#4d5156] dark:text-[#bdc1c6]">
+                According to the traditional biography in the 1953 edition, he was born to Sage Bhrigu at Thirumazhisai, uttering the sacred name "Siva" from birth. Raised by a hunter named Thiruvalan, he first explored Vaishnavism as Thirumazhisai Alvar before embracing Shaivism as the Siddhar mystic poet <strong>Sivavaakiyar</strong>.
+              </div>
+            </div>
+
+            <!-- Q2 -->
+            <div class="paa-item">
+              <button type="button" class="paa-trigger w-full px-5 py-3.5 text-left flex items-center justify-between gap-3 text-[13.5px] font-medium text-[#202124] dark:text-[#e8eaed] hover:bg-gray-50 dark:hover:bg-gDarkSurface/60 transition">
+                <span>What is the Panchakshara (Five Letters)?</span>
+                <svg class="paa-chevron w-4 h-4 text-gray-500 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+              <div class="paa-content hidden px-5 pb-4 text-[13px] leading-relaxed text-[#4d5156] dark:text-[#bdc1c6]">
+                The Panchakshara is the sacred five-syllable Shaiva mantra (<em>Na-Ma-Si-Va-Ya</em> / subtle <em>Si-Va-Ya-Na-Ma</em>), linked to the five cosmic elements (earth, water, fire, air, space). Joined with the three-fold Pranava <em>Om</em> (A-U-M), it forms the primordial eight-fold mantra celebrated in Verses 1, 13, 17, and 18.
+              </div>
+            </div>
+
+            <!-- Q3 -->
+            <div class="paa-item">
+              <button type="button" class="paa-trigger w-full px-5 py-3.5 text-left flex items-center justify-between gap-3 text-[13.5px] font-medium text-[#202124] dark:text-[#e8eaed] hover:bg-gray-50 dark:hover:bg-gDarkSurface/60 transition">
+                <span>Why does Sivavaakiyar criticize outer rituals?</span>
+                <svg class="paa-chevron w-4 h-4 text-gray-500 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+              <div class="paa-content hidden px-5 pb-4 text-[13px] leading-relaxed text-[#4d5156] dark:text-[#bdc1c6]">
+                Sivavaakiyar urges seekers to turn inward rather than relying on mechanical temple visits, rote scripture chanting, or caste divisions. He teaches that the Divine Light already dwells inside the human heart—like ghee hidden within milk—and is realized through inner stillness, love, and yogic awareness.
+              </div>
+            </div>
+
+            <!-- Q4 -->
+            <div class="paa-item">
+              <button type="button" class="paa-trigger w-full px-5 py-3.5 text-left flex items-center justify-between gap-3 text-[13.5px] font-medium text-[#202124] dark:text-[#e8eaed] hover:bg-gray-50 dark:hover:bg-gDarkSurface/60 transition">
+                <span>Why does Verse 20 praise the name of Rama?</span>
+                <svg class="paa-chevron w-4 h-4 text-gray-500 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+              <div class="paa-content hidden px-5 pb-4 text-[13px] leading-relaxed text-[#4d5156] dark:text-[#bdc1c6]">
+                As noted in Ma. Vadivelu Mudaliyar's 1953 commentary, Verses 20–22 were composed during Sivavaakiyar's Vaishnava exploration period before he focused fully on Shaiva Siddhanta and non-dual inner realization. They reflect his deep reverence for the unifying sacred Name.
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Clean Google-Style Footer -->
+  <footer class="bg-[#f2f2f2] dark:bg-[#171717] border-t border-gray-200 dark:border-gDarkBorder text-[13px] text-[#70757a] dark:text-[#9aa0a6]">
+    <div class="max-w-[1160px] mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div>
+        Source: <span class="font-tamil font-medium text-[#202124] dark:text-[#e8eaed]">சிவவாக்கியர் பாடல் மூலமும் உரையும்</span> (1953 Edition, Ma. Vadivelu Mudaliyar)
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="#top" class="hover:underline">Back to top</a>
+        <span>&bull;</span>
+        <span>20 Verses (2 Pages) &bull; Tamil &amp; English</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Focused Reading Modal -->
+  <div id="readingModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-[#28292c] border border-gray-200 dark:border-gDarkBorder shadow-2xl p-6 sm:p-8">
+      <button
+        id="closeModalBtn"
+        type="button"
+        class="absolute top-4 right-4 p-2 rounded-full text-gray-500 hover:bg-gray-100 dark:hover:bg-gDarkSurface transition"
+        aria-label="Close modal"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <div id="modalBody">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-full bg-[#202124] dark:bg-[#e8eaed] text-white dark:text-[#202124] text-sm font-medium shadow-lg transition-all">
+    <svg class="w-4 h-4 text-gGreen dark:text-green-700" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+    <span id="toastMessage">Copied!</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. EXACT DATA FOR ALL 20 VERSES OF SIVAVAAKIYAM (1953 EDITION)
+    // =========================================================================
+    const VERSES = [
+      {
+        id: 1,
+        category: 'Akshara & Shiva',
+        tamilSection: 'அக்ஷரநிலை',
+        title: 'Within the Sacred Five Letters (Akshara Nilai)',
+        tamil: 'ஆனவஞ் செழுத்துளே யண்டமு மகண்டமும்\nஆனவஞ் செழுத்துளே யாதியான மூவரும்\nஆனவஞ் செழுத்துளே யகாரமும் மகாரமும்\nஆனவஞ் செழுத்துளே யடங்கலாவ லுற்றவே.',
+        english: "Within the sacred Five Letters lie the cosmos and the boundless expanse,\nWithin the sacred Five Letters dwell the primordial Trinity,\nWithin the sacred Five Letters abide the mystic syllables 'Ya' and 'Ma',\nWithin the sacred Five Letters all of creation comes into being and merges.",
+        meaning: 'All universes, everything contained within them, the primordial Trinity (Brahma, Vishnu, and Rudra), and the yogic seed syllables (Ya and Ma) originate and are encompassed within the Vedic Panchakshara (the sacred five-letter mantra).',
+        urai: 'வேதங்களில் சொல்லப்பட்டிருக்கின்ற பஞ்சாட்சர கிரமத்தின்கண்ணே சர்வ அண்டங்களும், அவற்றினுட் கிடைப்பொருள்களும், திரிமூர்த்திகளும், யகார, மகார பீசங்களும் ஆகிய யாவும் உதிக்கின்றன. இது எழுத்துக்களின் கிரமங்களை விளக்குதலின் அக்ஷரநிலை என்னப்பட்டது.'
+      },
+      {
+        id: 2,
+        category: 'Life & Rituals',
+        tamilSection: 'சரியை விலக்கல்',
+        title: 'Seeking the Inner Light (Chariyai Vilakkal)',
+        tamil: 'ஓடியோடி யோடியோடி யுட்கலந்த சோதியை\nநாடிநாடி நாடிநாடி நாட்களும் கழிந்துபோய்\nவாடிவாடி வாடிவாடி மாண்டுபோன மாந்தர்கள்\nகோடிகோடி கோடிகோடி யெண்ணிறந்த கோடியே.',
+        english: 'Running and running in endless haste to find the Light already mingled within,\nSearching and searching outside as all their days slip away,\nWithering and withering until they perish in vain—\nSuch mortals number in the crores upon countless crores.',
+        meaning: 'Countless human beings waste their entire lives wandering through forests, mountains, and distant lands searching for God, never realizing that the Divine Light already dwells within their own souls. Sivavaakiyar urges us to stop chasing outward pilgrimages and look within.',
+        urai: 'ஒவ்வொரு ஆன்மாக்களிலும் சோதி சொரூபனாய்க் கலந்திருக்கிற சுவாமியைத் தம்முள் கலந்திருக்கின்றாரென்று உணர்ந்து அவனை அறியும் வழியை ஆராய்ந்து பாராமல், காடு, மலை, நாடு முதலிய இடங்களுக்கு அவனைத் தேடிக்கொண்டு போய் வீணே இறந்தவர்கள் அநேக மனிதர்கள். இனி நீங்கள் அங்ஙனம் திரியாமல் உங்களுக்குள்ளேயே நாடிப்பாருங்கள்.'
+      },
+      {
+        id: 3,
+        category: 'Yoga (யோகம்)',
+        tamilSection: 'யோகநிலை',
+        title: 'Raising the Vital Breath (Yoga Nilai)',
+        tamil: 'உருத்தரித்த நாடியி லொடுங்குகின்ற வாயுவைக்\nகருத்தினா லிருத்தியே கபாலமேற்ற வல்லிரேல்\nவிருத்தரும் பாலராவர் மேனியுஞ் சிவந்திடும்\nஅருட்டரித்த நாதர்பாத மம்மைபாத முண்மையே.',
+        english: 'The vital breath that subsides within the primal subtle channel—\nIf by focused awareness you steady it and raise it to the crown,\nEven the aged shall become youthful again, their bodies glowing radiant red;\nBy the gracious feet of the Lord and the Mother, this is absolute truth.',
+        meaning: 'Through disciplined yogic breath control (Pranayama—inhalation, retention, and exhalation), if one guides the vital prana from the root channel upward to the crown center (Sahasrara), vitality is restored, aging reverses, and the body radiates health. Sivavaakiyar swears by the feet of Shiva and Shakti that this yogic truth is real.',
+        urai: 'சரீரத்தில் முதலம்சமாகிய மூல நாடியின்கண் உதித்து அதின்கண்ணே ஒடுங்கிவிடுகின்ற பிராணவாயுவை நல்ல சாதக மனத்தைக்கொண்டு இரேசக, பூரக, கும்பக முறைப்படி சிரசின் முட்டச்செய்து அமிர்தத்தைப் பானஞ்செய்ய வல்லவர்கள் வயோதிகராயிருப்பினும் பாலியராவார்கள்; நரை திரை நீங்கித் தேகம் செம்மை நிறத்தையடையும். இது சிவன், சத்தி திருவடிகளில் சத்தியமாக மெய்யே.'
+      },
+      {
+        id: 4,
+        category: 'Life & Rituals',
+        tamilSection: 'தேகநிலை',
+        title: 'Impermanence of the Body (Deha Nilai)',
+        tamil: 'படிவுகண்டு கொண்டபெண்ணை மற்றொருவ னத்தினால்\nவிடுவனோ வவனைமுன்னர் வெட்டவேண்டு மென்பனே\nபடுவன்வந் தழைத்தபோது நாறுமிந்த நல்லுடல்\nசுடலைமட்டுங் கொண்டுபோய்த் தோட்டிகைக் கொடுப்பரே.',
+        english: "If another man covets the graceful woman one chose and wed,\nWill he let it pass? 'I must strike him down!' he cries in rage;\nYet when Death comes calling, this prized body turns foul—\nCarried straight to the cremation ground and handed to the keeper.",
+        meaning: 'A verse on the fleeting nature of the physical body and fierce worldly possessiveness. People are willing to fight and kill over physical attachment, yet the moment Death calls, that very cherished body decays and is surrendered to the cremation ground. True wisdom lies in releasing blind attachment to the perishable form.',
+        urai: 'அழகுள்ள பெண்ணைத் திருமணஞ் செய்துகொண்ட கணவன், அவளை வேறொருவன் விரும்பினால் அவனை வெட்டவேண்டுமென்பான். இங்ஙனம் இவன் ஆசைவைத்துள்ள அந்தத் தேகத்தை எமன் வந்து அழைத்துக்கொண்டு போனகாலத்தில் சுடலைக்குச் சுமந்துகொண்டுபோய் வெட்டியான் வசம் ஒப்புவிப்பாரன்றோ? இச்செய்யுள் தேகநிலையாமையை உணர்த்தியது.'
+      },
+      {
+        id: 5,
+        category: 'Jnana (ஞானம்)',
+        tamilSection: 'ஞான நிலை',
+        title: 'The One Within Me (Jnana Nilai)',
+        tamil: 'என்னிலே யிருந்தவொன்றை யானறிந்த தில்லையே\nஎன்னிலே யிருந்தவொன்றை யானறிந்து கொண்டபின்\nஎன்னிலே யிருந்தவொன்றை யாவர்காண வல்லரோ\nஎன்னிலே யிருந்திருந்து யானுணர்ந்து கொண்டெனே.',
+        english: 'The One that ever dwelt within me, I had never known before;\nOnce I awakened and came to know that One abiding inside me,\nWho else on earth could ever fathom that One within me?\nAbiding steadily within myself, I realized and knew it completely.',
+        meaning: 'For ages I remained unaware of the Supreme Reality silently residing in the space of my own heart. Once realized through direct inner experience (Svanubhuti), it transcends all outward description—known only by remaining deeply anchored within oneself.',
+        urai: 'என்னுடைய இதயாகாயத்தில் கலவாமற் கலந்திருக்கின்ற ஒரு பொருளை நான் இதுகாறும் அறிந்துகொண்டேனில்லை. அதை சுவானுபூதி மார்க்கமாய் அறிந்துகொண்ட பிறகு, அந்த அநுபவத்திலேயே இடைவிடாது நிலைத்திருந்து என்னையும் எனக்குத் தலைவனாகிய அவனையும் நன்றாய் உணர்ந்துகொண்டேன்.'
+      },
+      {
+        id: 6,
+        category: 'Jnana (ஞானம்)',
+        tamilSection: 'ஞான நிலை',
+        title: 'Beyond Memory and Maya (Jnana Nilai)',
+        tamil: 'நினைப்பதொன்று கண்டிலே னீயலாது வேறிலை\nநினைப்புமாய் மறப்புமாய் நின்றமாயை மாயையோ\nஅனைத்துமா யகண்டமா யனாதிமுன் னனாதியாய்\nஎனக்குணீ யுனக்குணா னினைக்குமாற தெங்ஙனே.',
+        english: 'I see no thought apart from You—there is nothing other than You;\nWhat illusion is this Maya that toys with remembering and forgetting?\nBeing all things, indivisible, beginningless before the beginning—\nWhen You are within me and I within You, how could I worship You as separate?',
+        meaning: 'Every thought itself arises through the Divine, though Maya clouds our awareness with cycles of remembrance and forgetfulness. Once that veil lifts, we realize God is all-pervading and non-dual—dwelling inside us while we abide in Him—making external dualistic worship impossible.',
+        urai: 'நான் எண்ணுகின்ற எண்ணங்களெல்லாம் நீயே முன்னின்று எண்ணுவிக்கின்றாய். நினைத்தலாகவும் மறத்தலாகவும் கெடுக்கும் மாயையை நீக்கியகாலத்தில், சர்வ பொருள்களாகவும் அகண்டமாகவும் அனாதியாகவும் உள்ள நீ எனக்குள்ளே கலந்திருக்கவும் நான் உனக்குள் அடங்கியிருப்பதாகவும் தெரிகிறது. அத்துவிதமாய்க் கலந்த உன்னை எவ்விடத்தினின்று எப்படித் துதிப்பேன்?'
+      },
+      {
+        id: 7,
+        category: 'Akshara & Shiva',
+        tamilSection: 'சர்வம் சிவம்',
+        title: 'All That Exists Is You (Sarvam Sivam)',
+        tamil: 'மண்ணும்நீ விண்ணும்நீ மறிகடல்க ளேழும்நீ\nஎண்ணும்நீ எழுத்தும்நீ யிசைந்த பண்ணெழுத்தும்நீ\nகண்ணும்நீ மணியும்நீ கண்ணுளாடும் பாவைநீ\nநண்ணுநீர்மை நின்றபாதம் நண்ணுமா றருளிடாய்.',
+        english: 'You are the earth, You are the sky, You are the seven rolling seas,\nYou are number, You are letter, You are the melody and musical note;\nYou are the eye, the pupil, and the living reflection dancing within the eye—\nGrant me Your grace to reach Your sacred feet, the refuge of all souls.',
+        meaning: 'A sweeping hymn of cosmic unity (Sarvam Sivam): the elements, the seven oceans, mathematics, language, music, and even the very eye and sight by which we perceive the world are nothing other than Shiva. The poet humbly asks the Lord to bestow the grace needed to reach His feet.',
+        urai: 'பஞ்சபூதங்களும், ஏழு கடல்களும், கணிதங்களும், இலக்கண எழுத்துக்களும், இசைநூலின் சுரங்களும், கண்ணும், கண்ணின் மணியும், அதின் கண்பார்வையும் ஆகிய யாவும் நீயேயாயிருக்கின்றாய். ஆன்மகோடிகள் அடைந்துய்யும்படியான உமது திருவடிகளை அடையும் விதத்தைத் தாங்களே அருளிச்செய்ய வேண்டும்.'
+      },
+      {
+        id: 8,
+        category: 'Akshara & Shiva',
+        tamilSection: 'சிவத்தி னுண்மை',
+        title: 'Beyond the Beyond (Sivathin Unmai)',
+        tamil: 'அரியுமல்ல வயனுமல்ல வப்புறத்தி லப்புறம்\nகருமைசெம்மை வெண்மையைக் கடந்துநின்ற காரணம்\nபெரியதல்ல சிறியதல்ல பற்றுமின்கள் பற்றுமின்கள்\nதுரியமுங் கடந்துநின்ற தூரதூர தூரமே.',
+        english: 'Neither Vishnu nor Brahma—it lies beyond even what is beyond,\nThe Primal Cause transcending black, red, and white;\nNeither large nor small—hold fast to it, hold fast to it!\nStanding even beyond the fourth state of Turiya, immeasurably far yet supreme.',
+        meaning: 'The ultimate Reality of Shiva transcends the personal forms of the Trinity, the three Gunas (symbolized by black, red, and white), and all notions of size or limitation. Lying even beyond the exalted Turiya state of consciousness (Turiyatita), it is the only true refuge—cling to it for liberation.',
+        urai: 'நம்மையெல்லாம் காப்பாற்றிக் கரையேற்றும் அந்தப் பரம்பொருள் விஷ்ணுவல்ல, பிரமாவல்ல, ருத்திரனுக்கும் அப்புறப்பட்டது. யாதொரு நிறத்திலும் பெரியது சிறியது என்பதிலும் சம்பந்தப்படாதது; துரியாதீத ஸ்தானத்தில் விளங்கும் பொருளாகும். ஓ உலகமாக்களே, அப்படிப்பட்ட பொருளைப் பிடித்துக்கொள்ளுங்கள்.'
+      },
+      {
+        id: 9,
+        category: 'Yoga (யோகம்)',
+        tamilSection: 'யோக நிலை',
+        title: 'Beyond Scriptures, Mastering the Breath (Yoga Nilai)',
+        tamil: 'சாத்திரங்க ளோதுகின்ற சட்டநாத பட்டரே\nவேர்த்திரைப்பு வந்தபோது வேதம்வந் துதவுமோ\nமாத்திரைப்போ தும்முளே மறித்துநொக்க வல்லிரேல்\nசாத்திரப்பை நோய்களேது சத்திமுத்தி சித்தியே.',
+        english: "O learned priest who chants the scriptures day after day,\nWhen sweat and gasping breath arrive at life's final hour, will the Vedas save you?\nIf even for a single instant you turn the breath inward and gaze within,\nWhat disease can touch you? Power, liberation, and realization are all yours!",
+        meaning: 'Addressing ritual scholars who pride themselves on rote recitation of Vedas and Sastras, Sivavaakiyar asks what book-knowledge will do when the final gasps of death arrive. Turning the outgoing breath inward for even a single measured moment (Maathirai) through yogic practice frees one from suffering and grants Shakti, Mukti, and Siddhi.',
+        urai: 'நாலு வேதங்களையும் ஆறு சாஸ்திரங்களையும் தினந்தோறும் பாராயணஞ் செய்து வருகின்ற பட்டரே! வேர்வையும் இரைப்பும் உண்டாகும் மரணதிசையில் ஓதிய வேதங்கள் வந்து உதவுமோ? ஆகா! ஒரு மாத்திரை நேரமானாலும் உம்முள்ளிருந்து வெளிப்படும் வாயுவையடக்கி யோகசாதனம் செய்தால், எந்த நோயுமின்றி சிவயோக சாம்ராஜ்யத்தைப் பெறுவீர்.'
+      },
+      {
+        id: 10,
+        category: 'Jnana (ஞானம்)',
+        tamilSection: 'ஞான நிலை',
+        title: 'The Supreme Is Not Far Away (Jnana Nilai)',
+        tamil: 'தூரந்தூரந் தூரமென்று சொல்லுவார்கள் சோம்பர்கள்\nபாரும்விண்ணு மெங்குமாய்ப் பரந்தவிப் பராபரம்\nஊருநாடு காடுதேடி யுழன்றுதேடு மூமைகாள்\nநேரதாக வும்முளே யறிந்துணர்ந்து கொள்ளுமே.',
+        english: "'Far, so far away!' cry the spiritually lazy,\nSpeaking of the Supreme that pervades earth, sky, and everywhere;\nO silent wanderers roaming towns, countries, and forests in weariness—\nRecognize and realize it directly right inside yourselves!",
+        meaning: 'Only those too complacent to look inward claim that God is impossibly distant. The Supreme Reality (Paraparam) fills both heaven and earth without gap. Rather than exhausting yourself searching across towns, lands, and wild forests, turn straight inward and know it directly within your own heart.',
+        urai: 'பூமி முதல் ஆகாயம் வரைக்குமுள்ள சர்வ இடங்களிலும் வியாபித்திருக்கின்ற இந்தப் பராபரத்தை அறிந்துகொள்ளும் வழியை உணராமல் சோம்பேறிகள் தூரம் தூரம் என்பர். ஊர், நாடு, காடு முதலிய இடங்களிற் சென்று தேடி அலுத்த அறிவீனர்களே! இனியாயினும் உங்களுக்குள்ளாகவே அந்தத் தலைவனை உணர்ந்து கொள்வீராக.'
+      },
+      {
+        id: 11,
+        category: 'Yoga (யோகம்)',
+        tamilSection: 'யோக நிலை',
+        title: 'Like Ghee Hidden in Milk (Yoga Nilai)',
+        tamil: 'நாலுவேத மோதுவீர் ஞானபாத மறிகிலீர்\nபாலுணெய் கலந்தவாறு பாவிகா ளறிகிலீர்\nஆலமுண்ட கண்டனா ரகத்துளே யிருக்கவே\nகாலனென்று சொல்லுவீர் கனாவிலு மதில்லையே.',
+        english: 'You recite the four Vedas, yet know not the path of wisdom,\nLike ghee hidden within milk, you fail to see the truth within;\nWhen the Blue-Throated Lord who drank the poison dwells inside your heart,\nYou still speak in fear of Death—yet to us, Death exists not even in a dream.',
+        meaning: 'Merely chanting the four Vedas without walking the path of Jnana misses the living essence. Just as ghee lies concealed inside milk and emerges only through churning, Lord Shiva (Neelakanta) dwells invisibly inside every heart. Once realized through love and inner awareness, the fear of Death (Kalan) vanishes completely.',
+        urai: 'நான்கு வேதங்களை மாத்திரம் பாராயணஞ் செய்யத் தெரிந்துகொண்டீர், ஞானபாதமிதுவென்று அறிந்தீரில்லை. ஆலகால விஷத்தையுண்ட சிவபெருமான் பாலின்கண் நெய் கலந்திருப்பதுபோல உங்களுடைய மனத்தின்கண் கலந்திருப்பதை உணராமல், எமன் இருக்கிறானென்று சொல்லுகின்றீர். எங்களுக்கு அது கனாவிலும் இல்லை. பாலை முயற்சிக்க நெய் வெளிப்படுமாறுபோல அன்பை வளர்க்க இறைவன் வெளிப்படுவான்.'
+      },
+      {
+        id: 12,
+        category: 'Jnana (ஞானம்)',
+        tamilSection: 'சிவனின்றி, ஜீவனில்லையெனல்',
+        title: 'Without Consciousness, No Soul (Sivanindri Jeevanillai)',
+        tamil: 'வித்தில்லாத சம்பிரதாய மேலுமில்லை கீழுமில்லை\nதச்சில்லாத மாளிகை சமைந்தவாற தெங்ஙனே\nபெற்றதாயை விற்றடிமை கொள்ளுகின்ற பேதைகாள்\nசித்தில்லாத போதுசீவ னில்லையில்லை யில்லையே.',
+        english: 'No lineage or creation exists above or below without a seed,\nHow could a grand mansion ever be built without a master carpenter?\nO foolish ones who would sell the very mother who bore you into bondage—\nWithout Supreme Consciousness (Chit), there is no soul—no, none at all!',
+        meaning: 'Just as nothing can sprout without a seed and no house can stand without a builder, the individual soul (Jeevan) cannot exist apart from Supreme Consciousness (Chit / Shiva). Sivavaakiyar refutes hollow claims that the ego-self is independent of the Divine source that gives it life.',
+        urai: 'தன்னைப் பெருங்கஷ்டங்களையெல்லாம் அநுபவித்துப் பெற்று வளர்த்துவிட்ட தாயை விற்றும் அடிமையாக்கியும் கொள்ளுகின்ற அறிவீனர்களே! வித்தில்லாத சம்பிரதாயம் எவ்விடத்தும் இல்லாமைபோலவும், தச்சனில்லாமல் வீடு அமையாமை போலவும், சித்தாகிய தலைவன் இல்லாவிட்டால் ஜீவனாகிய அடிமையில்லையன்றோ? ஆம்.'
+      },
+      {
+        id: 13,
+        category: 'Akshara & Shiva',
+        tamilSection: 'அட்சரத்தி னுண்மை',
+        title: 'The Primordial Eight-Letter Mantra (Aksharathin Unmai)',
+        tamil: 'அஞ்சுமூன்று மெட்டதா மநாதியான மந்திரம்\nநெஞ்சிலே நினைந்துகொண்டு நூறுருச் செபிப்பிரேல்\nபஞ்சமான பாதகங்க ணூறுகோடி செய்யினும்\nபஞ்சுபோல் பறக்குமென்று நான்மறைகள் பன்னுமே.',
+        english: 'Five and three united form the primordial eight-fold mantra;\nIf you hold it deep within your heart and repeat it a hundredfold,\nEven a hundred crore of the five gravest sins ever committed\nWill scatter like cotton in the wind—so declare the four Vedas.',
+        meaning: "The five letters of the Panchakshara (Na-Ma-Si-Va-Ya) joined with the three-fold Pranava (A-U-M) form the timeless mantra 'Om Namashivaya.' Meditated upon silently in the heart with pure concentration rather than mere lip motion, it sweeps away even the heaviest karmic burdens as effortlessly as wind scatters cotton.",
+        urai: 'பஞ்சாட்சரமும், அதற்கு உயிராகவுள்ள மூன்றெழுத்தாலாயின பிரணவமும் கூடிய எட்டட்சரமே (ஓம் நமசிவய) அநாதியான மந்திரமாகும். அதை நல்ல சாதக மனத்தில் முறைப்படி நினைந்து வாயசையாமலும் நாவாடாமலும் நூறு உருச் செபிப்பீர்களானால், எவ்வளவு கொடிய பஞ்சமா பாதகங்களைச் செய்திருந்த போதிலும் அவை காற்றிற்பட்ட பஞ்சுபோல் பறந்துபோகும் என்று வேதங்கள் முறையிடுகின்றன.'
+      },
+      {
+        id: 14,
+        category: 'Jnana (ஞானம்)',
+        tamilSection: 'சிற்றின்பம் விலக்கல்',
+        title: 'Beyond Desire Into Silence (Sitrinbam Vilakkal)',
+        tamil: 'சாமநாலு வேதமுஞ் சகலசாத் திரங்களும்\nசேமமாக வோதிலுஞ் சிவனைநீ ரறிகிலீர்\nகாமநோயை விட்டுநீர் கருத்துளே யுணர்ந்தபின்\nஊமையான காயமா யிருப்பனெங்க ளீசனே.',
+        english: 'Though you diligently chant all four Vedas through every watch of the day,\nAnd master every scripture, you still do not know Shiva;\nOnly when you cast off the sickness of craving and awaken within\nWill our Lord abide inside your body as profound, wordless Silence.',
+        meaning: "Flawless recitation of the four Vedas and scholarly mastery of all scriptures cannot reveal Shiva by themselves. When sensory craving (Kama) is dropped and truth is realized within pure awareness, Lord Shiva dwells inside the seeker's body, establishing a state of radiant inner silence (Mouna).",
+        urai: 'சாமங்கள் தோறும் நான்கு வேதங்களையும் சந்தச் சிதைவு வாராதபடி பாராயணஞ் செய்தாலும், சகல சாஸ்திரங்களையும் ஐயந்திரிபற ஆராய்ந்தாலும், சிவனை அறிந்துகொள்ள மாட்டீர். சிற்றின்ப மாயையை ஒழித்து நல்ல சிந்தனையுடன் அவனை உணர்ந்துகொண்ட பிறகு, அவன் உங்களுடைய சரீரத்தின்கண்ணே இருந்து உங்களை மௌனிகளாக்கி, அவனும் மௌனமாகவே அமர்ந்திருப்பான்.'
+      },
+      {
+        id: 15,
+        category: 'Yoga (யோகம்)',
+        tamilSection: 'யோக மார்க்கம்',
+        title: 'Two Conches and the Single Trumpet (Yoga Maargam)',
+        tamil: 'சங்கிரண்டு தாரையொன்று சன்னபின்ன லாகையால்\nமங்கிமாளு தேயுலகில் மானிடங்க ளெத்தனை\nசங்கிரண்ட யுந்தவிர்ந்து தாரையூத வல்லிரேல்\nகொங்கைமங்கை பங்கரோடு கூடிவாழ லாகுமே.',
+        english: 'Because the two conches and the single pipe clash in disarray,\nCountless mortals fade and perish across this world;\nIf you can bypass the two conches and sound the single central pipe,\nYou may live forever united with the Lord who shares His form with the Goddess.',
+        meaning: 'Using the imagery of funeral instruments—two conches and one long horn (Tharai)—Sivavaakiyar reveals a yogic principle: the two conches signify the scattered left and right breath currents (Ida and Pingala), while the single horn is the central Sushumna channel. Channeling the breath steadily through the central path leads to union with Shiva-Shakti.',
+        urai: 'உலகத்தின்கண் அவனை அடையும் வழியையுணராத ஜனங்களெல்லாம் சங்கு இரண்டும் தாரை ஒன்றுமாகிய வாத்தியங்கள் ஒலிக்கும்படி இறந்துபடுகின்றார்கள். அந்த இரண்டு சங்கையும் நீக்கி ஒரு தாரையூத (மூச்சடக்கும் யோக விதத்தைக் கடைப்பிடிக்க) வல்லமையுடையவர்களானால் சிவபெருமானோடு கூடி வாழலாம்.'
+      },
+      {
+        id: 16,
+        category: 'Jnana (ஞானம்)',
+        tamilSection: 'ஞான நிலை',
+        title: 'One Gold, Many Forms (Jnana Nilai)',
+        tamil: 'தங்கமொன்று ரூபம்வேறு தன்மையான வாறுபோல்\nசெங்கண்மாலு மீசனுஞ் சிறந்திருந்த தெம்முளே\nவிங்களங்கள் பேசுவார் விளங்குகின்ற மாந்தரே\nஎங்குமாகி நின்றநாமம் நாமமிந்த நாமமே.',
+        english: 'Just as gold is one, though shaped into varied ornaments and names,\nBoth lotus-eyed Vishnu and Lord Shiva shine united within us;\nPeople argue endlessly, splitting the One with divisive talk—\nYet the Name that stands pervading everywhere is this very Name alone.',
+        meaning: 'Just as a single substance of gold takes many names when crafted into different jewels yet returns to one gold when melted down, Shiva and Vishnu dwell as one non-dual Reality inside us. Sectarian quarrels stem purely from mistaking outer names and forms for separate truths.',
+        urai: 'தங்கமானது ரூபத்தில் ஒன்றாயிருந்தும் ஆபரணங்களின் வேறுபாட்டால் பல நாமங்களை அடைவதுபோல, சிவபெருமானும் விஷ்ணுவும் கலந்து எம்முள்ளிருக்கின்றனர். இங்ஙனமிருப்பதை அறியாத சிலர் பலவகையான வித்தியாசங்களை எடுத்துக்காட்டிப் பேசித் திரிவார்கள். ஆனாலும் நான் சொல்லிய பெயர் சர்வ வியாபகத்தின் பெயரேயாம்.'
+      },
+      {
+        id: 17,
+        category: 'Akshara & Shiva',
+        tamilSection: 'யோக நிலை',
+        title: 'The Hidden Single Letter Within the Five (Yoga Nilai)',
+        tamil: 'அஞ்செழுத்தி லேபிறந்து அஞ்செழுத்தி லேவளர்ந்து\nஅஞ்செழுத்தை யோதுகின்ற பஞ்சபூத பாவிகாள்\nஅஞ்செழுத்தி லோரெழுத் தறிந்துகூற வல்லிரேல்\nஅஞ்சலஞ்ச லென்றுநாத னம்பலத்தி லாடுமே.',
+        english: "Born within the Five Letters, nurtured within the Five Letters,\nO mortals of the five elements who mechanically chant the Five Letters!\nIf you come to know and utter the One supreme letter hidden within the Five,\n'Fear not, fear not!' the Lord will declare, dancing in the sacred Hall.",
+        meaning: 'Human existence itself is woven from the five cosmic elements tied to the five letters of the Panchakshara (Na-Ma-Si-Va-Ya). Yet rote chanting misses the living core. To the seeker who awakens to the singular essential letter within those five, Lord Nataraja grants fearlessness and reveals His cosmic dance of bliss within the inner Hall of Consciousness.',
+        urai: "பஞ்சாட்சரத்தையே இடைவிடாமல் துதிசெய்கின்ற பஞ்சபூத ஜென்மிகளே! நீங்கள் அந்தப் பஞ்சாட்சர காரணமாகவே பிறந்தும் வளர்ந்தும் அதில் முக்கியமான ஒரு எழுத்தைத் தெரிந்து துதிசெய்தீரில்லை. அங்ஙனம் தெரிந்து துதிசெய்ய வல்லமையுடையீரானால், யாவருக்குந் தலைவனாகிய கடவுள் 'பயப்படாதீர்! பயப்படாதீர்!' என்று அருள்வாக்கு கொடுத்து சிற்றம்பலத்தின்கண் ஆனந்தத் தாண்டவத்தைக் காட்டுவான்."
+      },
+      {
+        id: 18,
+        category: 'Akshara & Shiva',
+        tamilSection: 'அட்சர மகிமை',
+        title: 'From Gross Mantra to Subtle Unity (Akshara Mahimai)',
+        tamil: 'அஞ்சுமஞ்சு மஞ்சுமே யனாதியான தஞ்சுமே\nபிஞ்சுபிஞ்ச தல்லவோ பித்தர்காள் பிதற்றுறீர்\nநெஞ்சிலஞ்சு கொண்டுநீர் நின்றுதொக்க வல்லிரேல்\nஅஞ்சுமில்லை யாறுமில் லனாதியான தொன்றுமே.',
+        english: "'Five, five, five!'—yes, the primordial Five are eternal,\nYet what you babble blindly, O deluded ones, is unripe and tender!\nIf you firmly hold the subtle Five within your heart and abide in stillness,\nNeither the five elements nor the six centers remain—only the timeless One!",
+        meaning: 'Sivavaakiyar contrasts the unripe outward repetition of the gross five-letter mantra (Sthula Panchakshara) with inward meditative absorption in the subtle Panchakshara (Sukshma). Anchored in that inner stillness, the five elements and the six yogic chakras dissolve, revealing the solitary, beginningless Shiva.',
+        urai: 'உலகத்தின்கண் வசிக்கின்ற மாயாசகிதர்களே! நீங்கள் ஸ்மரிப்பது பிஞ்சைப்போன்ற ஸ்தூல பஞ்சாட்சரமல்லவோ? அதை விட்டு, அநாதி லட்சணத்தையுடைய சூக்கும பஞ்சாட்சரத்தை சாதக மனங்கொண்டு தியானிப்பீரானால், அந்த ஸ்தூல பஞ்சாட்சரமும் ஆறாதாரப்படிகளும் உங்களைவிட்டு நீங்கி, அநாதியான சிவம் வெளிப்பட்டுத் தரிசனம் தருவான்.'
+      },
+      {
+        id: 19,
+        category: 'Life & Rituals',
+        tamilSection: 'சிவபூசை வேண்டுமெனல்',
+        title: "Tall Houses and Death's Summons (Siva Poosai Vendum)",
+        tamil: 'நீளவீடு கட்டுறீர் நெடுங்கதவு சாத்துறீர்\nவாழவேண்டு மென்றலோ மகிழ்ந்திருந்த மாந்தரே\nகாலனோலை வந்தபோது கையகன்று நிற்பிரே\nஆலமுண்ட கண்டர்பாத மம்மைபாத முண்மையே.',
+        english: "You build sprawling houses and bolt shut their towering doors,\nRejoicing in the belief that you will live in comfort forever;\nYet when Death's summons arrives, you must leave it all empty-handed—\nBy the sacred feet of the Poison-Throated Lord and the Mother, this is truth!",
+        meaning: "People pour their energy into constructing grand homes and securing worldly comforts as though life on earth were permanent. Yet the moment Death's decree arrives, every possession slips from our grasp. Swearing by the feet of Shiva and Shakti, Sivavaakiyar reminds us to seek what endures beyond time.",
+        urai: 'உலகத்தின்கண் நல்ல க்ஷேமத்தோடு வாழவேண்டுமென்கிற எண்ணங்கொண்டு மகிழ்ச்சியடைந்திருந்த மனிதர்களே! நீங்கள் பெரிய வீட்டைக் கட்டுவதும் அதின் கதவையடைப்பதும் அதினாலன்றோ? எமனுடைய ஓலை வந்த காலத்தில் மேற்சொன்ன வீடு முதலியவைகளை விட்டு வெறுங்கையுடன் நிற்பீர். இது சிவபெருமான் மற்றும் பார்வதிதேவி திருவடிகளின் பேரில் சத்தியமாக மெய்யேயாகும்.'
+      },
+      {
+        id: 20,
+        category: 'Akshara & Shiva',
+        tamilSection: 'ஞான நிலை',
+        title: 'The Sacred Name of Rama (Jnana Nilai)',
+        tamil: 'அந்திமாலை யுச்சிமூன்று மாடுகின்ற தீர்த்தமும்\nசந்திதர்ப் பணங்களுந் தபங்களுஞ் செபங்களும்\nசிந்தைமேவு ஞானமுந் தினஞ்செபிக்கு மந்திரம்\nஎந்தைராம ராமராம ராமவென்னு நாமமே.',
+        english: 'The sacred baths taken at dawn, midday, and dusk,\nThe twilight offerings, austerities, and repeated chants,\nThe wisdom that dawns in the mind and the mantra recited each day—\nAll of these are the Name of my Father: Rama, Rama, Rama!',
+        meaning: "Composed during Sivavaakiyar's Vaishnava exploration period (noted in the 1953 commentary as the first of three Vaishnava verses), this hymn declares that all ritual baths, offerings, penances, and contemplative wisdom culminate in one constant mantra—the loving remembrance of the Name of Rama.",
+        urai: 'காலை, உச்சி, மாலை ஆகிய மூன்று வேளைகளில் தீர்த்தமாடும்போதும், மாலையில் தர்ப்பணம், தபம், ஜெபம் ஆகிய இவைகளைச் செய்யும்போதும், ஞானமார்க்கத்தில் மனத்தைச் செலுத்தும்போதும் ஸ்மரிக்கின்ற மந்திரமாயுள்ளது என் தந்தையின் ராமமந்திரமே யாகும். இதுமுதல் மூன்று செய்யுட்கள் வைஷ்ணவ சம்பிரதாயமாய் அருளிச்செய்யப்பட்டன.'
+      }
+    ];
+
+    // =========================================================================
+    // 2. STATE MANAGEMENT
+    // =========================================================================
+    const PER_PAGE = 10;
+
+    let state = {
+      query: '',
+      category: 'All',
+      onlyBookmarked: false,
+      currentPage: 1,
+      bookmarks: [],
+      expandedCommentaries: new Set(),
+      modalVerseId: null,
+    };
+
+    // Load bookmarks & theme from localStorage safely
+    try {
+      const savedBookmarks = JSON.parse(localStorage.getItem('sivavaakiyam_bookmarks') || '[]');
+      if (Array.isArray(savedBookmarks)) {
+        state.bookmarks = savedBookmarks;
+      }
+      const savedTheme = localStorage.getItem('sivavaakiyam_theme');
+      if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {
+      // Ignore storage errors in restricted iframes
+    }
+
+    // =========================================================================
+    // 3. DOM REFERENCES
+    // =========================================================================
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const versesContainer = document.getElementById('versesContainer');
+    const emptyState = document.getElementById('emptyState');
+    const resultsStats = document.getElementById('resultsStats');
+    const paginationBanner = document.getElementById('paginationBanner');
+    const paginationControls = document.getElementById('paginationControls');
+    const paginationSubtext = document.getElementById('paginationSubtext');
+    const quickJumpGrid = document.getElementById('quickJumpGrid');
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const bookmarkCountEls = document.querySelectorAll('.bookmark-count');
+    const bookmarkFilterBtn = document.getElementById('bookmarkFilterBtn');
+    const bookmarkFilterBtnMobile = document.getElementById('bookmarkFilterBtnMobile');
+    const readingModal = document.getElementById('readingModal');
+    const modalBody = document.getElementById('modalBody');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const toast = document.getElementById('toast');
+    const toastMessage = document.getElementById('toastMessage');
+
+    let toastTimer = null;
+
+    // =========================================================================
+    // 4. HELPER FUNCTIONS
+    // =========================================================================
+    function showToast(msg) {
+      toastMessage.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2200);
+    }
+
+    function saveBookmarks() {
+      try {
+        localStorage.setItem('sivavaakiyam_bookmarks', JSON.stringify(state.bookmarks));
+      } catch (e) {
+        // Ignore storage errors
+      }
+      updateBookmarkUI();
+    }
+
+    function updateBookmarkUI() {
+      bookmarkCountEls.forEach((el) => {
+        el.textContent = state.bookmarks.length;
+      });
+
+      const activeClasses = ['ring-2', 'ring-gBlue', 'bg-blue-50', 'dark:bg-gBlue/20'];
+      [bookmarkFilterBtn, bookmarkFilterBtnMobile].forEach((btn) => {
+        if (!btn) return;
+        if (state.onlyBookmarked) {
+          btn.classList.add(...activeClasses);
+        } else {
+          btn.classList.remove(...activeClasses);
+        }
+      });
+    }
+
+    function updateCategoryCounts() {
+      const counts = { All: VERSES.length };
+      VERSES.forEach((v) => {
+        counts[v.category] = (counts[v.category] || 0) + 1;
+      });
+      document.querySelectorAll('[data-cat-count]').forEach((el) => {
+        const cat = el.dataset.catCount;
+        el.textContent = counts[cat] || 0;
+      });
+    }
+
+    function copyVerseText(verse) {
+      const textToCopy = `Verse ${verse.id}: ${verse.title}\n${verse.tamilSection}\n\n${verse.tamil}\n\nEnglish Version:\n${verse.english}\n\nMeaning:\n${verse.meaning}\n\n— Sivavaakiyam (1953 Edition)`;
+      const textarea = document.createElement('textarea');
+      textarea.value = textToCopy;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(`Copied Verse ${verse.id}!`);
+      } catch (err) {
+        showToast('Unable to copy');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function getFilteredVerses() {
+      const q = state.query.trim().toLowerCase();
+      return VERSES.filter((v) => {
+        if (state.onlyBookmarked && !state.bookmarks.includes(v.id)) {
+          return false;
+        }
+        if (state.category !== 'All' && v.category !== state.category) {
+          return false;
+        }
+        if (!q) return true;
+
+        const haystack = [
+          String(v.id),
+          `verse ${v.id}`,
+          v.category,
+          v.tamilSection,
+          v.title,
+          v.tamil,
+          v.english,
+          v.meaning,
+          v.urai,
+        ]
+          .join(' ')
+          .toLowerCase();
+
+        return haystack.includes(q);
+      });
+    }
+
+    // =========================================================================
+    // 5. RENDERING FUNCTIONS
+    // =========================================================================
+    function renderQuickJump(visibleIds = new Set()) {
+      quickJumpGrid.innerHTML = VERSES.map((v) => {
+        const isCurrent = visibleIds.has(v.id);
+        return `
+        <button
+          type="button"
+          data-jump="${v.id}"
+          class="jump-pill h-9 rounded-lg border text-sm font-medium transition ${
+            isCurrent
+              ? 'border-gBlue bg-blue-50/80 dark:bg-gBlue/20 text-gBlue dark:text-gLinkDark font-semibold'
+              : 'border-gray-200 dark:border-gDarkBorder bg-gray-50 dark:bg-gDarkSurface text-[#202124] dark:text-[#e8eaed] hover:border-gBlue hover:text-gBlue dark:hover:text-gLinkDark hover:bg-blue-50/60 dark:hover:bg-gBlue/15'
+          }"
+          title="Verse ${v.id}: ${v.title}"
+        >
+          ${v.id}
+        </button>
+      `;
+      }).join('');
+    }
+
+    function renderPagination(totalItems, totalPages, startIdx, endIdx) {
+      const prevDisabled = state.currentPage <= 1;
+      const nextDisabled = state.currentPage >= totalPages;
+
+      let buttonsHtml = `
+        <button
+          type="button"
+          data-page="${state.currentPage - 1}"
+          ${prevDisabled ? 'disabled' : ''}
+          class="px-3 py-1.5 rounded-full text-sm font-medium transition ${
+            prevDisabled
+              ? 'text-gray-300 dark:text-gray-600 cursor-not-allowed'
+              : 'text-gBlue dark:text-gLinkDark hover:bg-blue-50 dark:hover:bg-gBlue/15'
+          }"
+        >
+          &larr; Previous
+        </button>
+      `;
+
+      for (let p = 1; p <= totalPages; p++) {
+        const isActive = p === state.currentPage;
+        buttonsHtml += `
+          <button
+            type="button"
+            data-page="${p}"
+            class="w-8 h-8 rounded-full text-sm font-semibold transition flex items-center justify-center ${
+              isActive
+                ? 'bg-gBlue text-white shadow-xs'
+                : 'text-gBlue dark:text-gLinkDark hover:bg-blue-50 dark:hover:bg-gBlue/15'
+            }"
+            aria-current="${isActive ? 'page' : 'false'}"
+          >
+            ${p}
+          </button>
+        `;
+      }
+
+      buttonsHtml += `
+        <button
+          type="button"
+          data-page="${state.currentPage + 1}"
+          ${nextDisabled ? 'disabled' : ''}
+          class="px-3 py-1.5 rounded-full text-sm font-medium transition ${
+            nextDisabled
+              ? 'text-gray-300 dark:text-gray-600 cursor-not-allowed'
+              : 'text-gBlue dark:text-gLinkDark hover:bg-blue-50 dark:hover:bg-gBlue/15'
+          }"
+        >
+          Next &rarr;
+        </button>
+      `;
+
+      paginationControls.innerHTML = buttonsHtml;
+      paginationSubtext.textContent = `Page ${state.currentPage} of ${totalPages} — Showing ${startIdx + 1}–${endIdx} of ${totalItems} ${totalItems === 1 ? 'verse' : 'verses'}`;
+    }
+
+    function renderVerses() {
+      const filtered = getFilteredVerses();
+      const totalItems = filtered.length;
+      const totalPages = Math.max(1, Math.ceil(totalItems / PER_PAGE));
+
+      if (state.currentPage > totalPages) {
+        state.currentPage = totalPages;
+      }
+
+      const startIdx = (state.currentPage - 1) * PER_PAGE;
+      const endIdx = Math.min(startIdx + PER_PAGE, totalItems);
+      const pageVerses = filtered.slice(startIdx, endIdx);
+      const visibleIds = new Set(pageVerses.map((v) => v.id));
+
+      renderQuickJump(visibleIds);
+
+      // Update Google stats line
+      const filterSuffix = state.onlyBookmarked
+        ? ' • Bookmarked'
+        : state.category !== 'All'
+        ? ` • ${state.category}`
+        : '';
+
+      if (totalItems === 0) {
+        resultsStats.innerHTML = `0 matching verses (0.14 seconds) &bull; Sivavaakiyam (1953 Edition)${filterSuffix}`;
+        versesContainer.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        paginationBanner.classList.add('hidden');
+        return;
+      }
+
+      const rangeLabel =
+        pageVerses.length > 0
+          ? `Verses ${pageVerses[0].id}–${pageVerses[pageVerses.length - 1].id}`
+          : '';
+
+      resultsStats.innerHTML = `Page ${state.currentPage} (${rangeLabel}) of ${totalItems} ${
+        totalItems === 1 ? 'verse' : 'verses'
+      } (0.14 seconds) &bull; Sivavaakiyam (1953 Edition)${filterSuffix}`;
+
+      emptyState.classList.add('hidden');
+      paginationBanner.classList.remove('hidden');
+      renderPagination(totalItems, totalPages, startIdx, endIdx);
+
+      versesContainer.innerHTML = pageVerses
+        .map((v) => {
+          const isBookmarked = state.bookmarks.includes(v.id);
+          const isExpanded = state.expandedCommentaries.has(v.id);
+          const tamilLines = v.tamil.split('\n');
+          const englishLines = v.english.split('\n');
+
+          return `
+          <article id="verse-${v.id}" class="group rounded-2xl border border-gray-200/90 dark:border-gDarkBorder bg-white dark:bg-[#28292c] p-5 sm:p-6 shadow-xs hover:shadow-md transition-shadow">
+            <!-- Breadcrumb & Category Badge Row -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-7 h-7 rounded-full bg-gray-100 dark:bg-gDarkSurface border border-gray-200 dark:border-gDarkBorder flex items-center justify-center text-xs font-bold text-gBlue dark:text-gLinkDark shrink-0">
+                  ${v.id}
+                </span>
+                <div class="truncate text-xs leading-tight">
+                  <div class="font-medium text-[#202124] dark:text-[#e8eaed]">Sivavaakiyam</div>
+                  <div class="text-[#5f6368] dark:text-[#9aa0a6] truncate">sivavaakiyam.org &rsaquo; verses &rsaquo; verse-${v.id}</div>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300 font-tamil">
+                  ${v.tamilSection}
+                </span>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-blue-50 dark:bg-gBlue/15 text-blue-700 dark:text-gLinkDark font-tamil">
+                  ${v.category}
+                </span>
+              </div>
+            </div>
+
+            <!-- Classic Google Blue Heading Link -->
+            <h2 class="mb-4">
+              <button
+                type="button"
+                data-open-modal="${v.id}"
+                class="text-left text-[19px] sm:text-[20px] font-medium text-gLink dark:text-gLinkDark hover:underline leading-snug focus:outline-none"
+              >
+                Verse ${v.id}: ${v.title}
+              </button>
+            </h2>
+
+            <!-- 1. Tamil Verse Section -->
+            <div class="mb-4 pl-3.5 border-l-[3px] border-gBlue/80 dark:border-gLinkDark/80 bg-blue-50/40 dark:bg-gDarkSurface/50 rounded-r-xl py-3 pr-3">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-gBlue dark:text-gLinkDark mb-1.5 font-tamil">
+                Tamil Verse (தமிழ் பாடல்)
+              </div>
+              <div class="font-tamilSerif text-[15px] sm:text-[15.5px] leading-[1.85] text-[#202124] dark:text-[#e8eaed] font-medium">
+                ${tamilLines.map((line) => `<div>${line}</div>`).join('')}
+              </div>
+            </div>
+
+            <!-- 2. English Version Section -->
+            <div class="mb-4 pl-3.5 border-l-[3px] border-gGreen/80 bg-green-50/35 dark:bg-gDarkSurface/35 rounded-r-xl py-3 pr-3">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-green-700 dark:text-gGreen mb-1.5">
+                English Version
+              </div>
+              <div class="text-[14.5px] leading-[1.7] text-[#3c4043] dark:text-[#dadce0] italic">
+                ${englishLines.map((line) => `<div>${line}</div>`).join('')}
+              </div>
+            </div>
+
+            <!-- 3. Meaning Section + Collapsible Tamil Commentary -->
+            <div class="mb-4">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-[#70757a] dark:text-[#9aa0a6] mb-1">
+                Meaning
+              </div>
+              <p class="text-[14px] leading-relaxed text-[#4d5156] dark:text-[#bdc1c6]">
+                ${v.meaning}
+              </p>
+
+              <!-- Collapsible Original Tamil Commentary (பொழிப்புரை) -->
+              <div class="mt-3">
+                <button
+                  type="button"
+                  data-toggle-ura="${v.id}"
+                  class="inline-flex items-center gap-1.5 text-xs font-medium text-gBlue dark:text-gLinkDark hover:underline focus:outline-none font-tamil"
+                >
+                  <svg class="w-3.5 h-3.5 transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                  <span>${isExpanded ? 'Hide Original Tamil உரை (பொழிப்புரை — 1953)' : 'View Original Tamil உரை (பொழிப்புரை — 1953)'}</span>
+                </button>
+                <div class="${isExpanded ? 'block' : 'hidden'} mt-2.5 p-3.5 rounded-xl bg-amber-50/60 dark:bg-gDarkSurface/70 border border-amber-200/70 dark:border-gDarkBorder text-[13.5px] leading-[1.8] text-[#3c4043] dark:text-[#dadce0] font-tamil">
+                  <span class="font-semibold text-amber-800 dark:text-gYellow">பொழிப்புரை (1953): </span>
+                  ${v.urai}
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Footer Actions: Copy & Bookmark -->
+            <div class="pt-3 border-t border-gray-100 dark:border-gDarkBorder flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  data-copy="${v.id}"
+                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-[#5f6368] dark:text-[#bdc1c6] hover:bg-gray-100 dark:hover:bg-gDarkSurface transition"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                  <span>Copy Verse</span>
+                </button>
+
+                <button
+                  type="button"
+                  data-bookmark="${v.id}"
+                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition ${
+                    isBookmarked
+                      ? 'bg-blue-50 dark:bg-gBlue/20 text-gBlue dark:text-gLinkDark'
+                      : 'text-[#5f6368] dark:text-[#bdc1c6] hover:bg-gray-100 dark:hover:bg-gDarkSurface'
+                  }"
+                >
+                  <svg class="w-3.5 h-3.5" fill="${isBookmarked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+                  <span>${isBookmarked ? 'Bookmarked' : 'Bookmark'}</span>
+                </button>
+              </div>
+
+              <button
+                type="button"
+                data-open-modal="${v.id}"
+                class="text-xs font-medium text-[#5f6368] dark:text-[#9aa0a6] hover:text-gBlue dark:hover:text-gLinkDark transition"
+              >
+                Focus View &rarr;
+              </button>
+            </div>
+          </article>
+        `;
+        })
+        .join('');
+    }
+
+    function openReadingModal(verseId) {
+      const idx = VERSES.findIndex((item) => item.id === verseId);
+      if (idx === -1) return;
+      const v = VERSES[idx];
+      state.modalVerseId = v.id;
+
+      const prevVerse = idx > 0 ? VERSES[idx - 1] : null;
+      const nextVerse = idx < VERSES.length - 1 ? VERSES[idx + 1] : null;
+
+      modalBody.innerHTML = `
+        <div class="mb-3 flex flex-wrap items-center gap-2 pr-8">
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300 font-tamil">
+            ${v.tamilSection}
+          </span>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-50 dark:bg-gBlue/20 text-gBlue dark:text-gLinkDark font-tamil">
+            ${v.category}
+          </span>
+        </div>
+        <h2 id="modalTitle" class="text-xl sm:text-2xl font-semibold text-[#202124] dark:text-[#e8eaed] mb-5 pr-8">
+          Verse ${v.id}: ${v.title}
+        </h2>
+
+        <div class="space-y-5">
+          <div class="p-4 rounded-xl bg-blue-50/50 dark:bg-gDarkSurface/60 border-l-4 border-gBlue">
+            <div class="text-xs font-semibold uppercase tracking-wider text-gBlue dark:text-gLinkDark mb-2 font-tamil">Tamil Verse (தமிழ் பாடல்)</div>
+            <div class="font-tamilSerif text-base sm:text-lg leading-[1.9] text-[#202124] dark:text-[#e8eaed] font-medium">
+              ${v.tamil.split('\n').map((line) => `<div>${line}</div>`).join('')}
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-green-50/40 dark:bg-gDarkSurface/40 border-l-4 border-gGreen">
+            <div class="text-xs font-semibold uppercase tracking-wider text-green-700 dark:text-gGreen mb-2">English Version</div>
+            <div class="text-[15px] sm:text-base leading-[1.75] text-[#3c4043] dark:text-[#dadce0] italic">
+              ${v.english.split('\n').map((line) => `<div>${line}</div>`).join('')}
+            </div>
+          </div>
+
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-[#70757a] dark:text-[#9aa0a6] mb-1.5">Meaning</div>
+            <p class="text-[14.5px] leading-relaxed text-[#4d5156] dark:text-[#bdc1c6]">${v.meaning}</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-amber-50/60 dark:bg-gDarkSurface/70 border border-amber-200/70 dark:border-gDarkBorder">
+            <div class="text-xs font-semibold uppercase tracking-wider text-amber-800 dark:text-gYellow mb-1.5 font-tamil">Original Tamil Commentary (பொழிப்புரை — 1953)</div>
+            <p class="font-tamil text-[14px] leading-[1.85] text-[#3c4043] dark:text-[#dadce0]">${v.urai}</p>
+          </div>
+        </div>
+
+        <!-- Sequential Modal Navigation -->
+        <div class="mt-6 pt-4 border-t border-gray-200 dark:border-gDarkBorder flex items-center justify-between gap-3">
+          <button
+            type="button"
+            data-modal-nav="${prevVerse ? prevVerse.id : ''}"
+            ${!prevVerse ? 'disabled' : ''}
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium border border-gray-200 dark:border-gDarkBorder transition ${
+              prevVerse
+                ? 'text-gBlue dark:text-gLinkDark hover:bg-blue-50 dark:hover:bg-gBlue/15'
+                : 'text-gray-300 dark:text-gray-600 cursor-not-allowed'
+            }"
+          >
+            &larr; ${prevVerse ? `Verse ${prevVerse.id}` : 'Previous'}
+          </button>
+
+          <span class="text-xs text-[#70757a] dark:text-[#9aa0a6]">${v.id} / ${VERSES.length}</span>
+
+          <button
+            type="button"
+            data-modal-nav="${nextVerse ? nextVerse.id : ''}"
+            ${!nextVerse ? 'disabled' : ''}
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium border border-gray-200 dark:border-gDarkBorder transition ${
+              nextVerse
+                ? 'text-gBlue dark:text-gLinkDark hover:bg-blue-50 dark:hover:bg-gBlue/15'
+                : 'text-gray-300 dark:text-gray-600 cursor-not-allowed'
+            }"
+          >
+            ${nextVerse ? `Verse ${nextVerse.id}` : 'Next'} &rarr;
+          </button>
+        </div>
+      `;
+
+      readingModal.classList.remove('hidden');
+      readingModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeReadingModal() {
+      state.modalVerseId = null;
+      readingModal.classList.add('hidden');
+      readingModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // =========================================================================
+    // 6. EVENT LISTENERS
+    // =========================================================================
+    // Real-time search input
+    searchInput.addEventListener('input', (e) => {
+      state.query = e.target.value;
+      state.currentPage = 1;
+      clearSearchBtn.classList.toggle('hidden', !state.query);
+      renderVerses();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      state.query = '';
+      state.currentPage = 1;
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      searchInput.focus();
+      renderVerses();
+    });
+
+    // Category filter tabs
+    tabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.category = btn.dataset.category;
+        state.onlyBookmarked = false;
+        state.currentPage = 1;
+        updateBookmarkUI();
+
+        tabBtns.forEach((b) => {
+          const isActive = b === btn;
+          b.classList.toggle('border-gBlue', isActive);
+          b.classList.toggle('text-gBlue', isActive);
+          b.classList.toggle('dark:text-gLinkDark', isActive);
+          b.classList.toggle('border-transparent', !isActive);
+          b.classList.toggle('text-gray-600', !isActive);
+          b.classList.toggle('dark:text-gray-400', !isActive);
+        });
+
+        renderVerses();
+      });
+    });
+
+    // Bookmark filter toggle (desktop & mobile)
+    function toggleBookmarkFilter() {
+      state.onlyBookmarked = !state.onlyBookmarked;
+      state.currentPage = 1;
+      updateBookmarkUI();
+      renderVerses();
+    }
+    bookmarkFilterBtn.addEventListener('click', toggleBookmarkFilter);
+    bookmarkFilterBtnMobile.addEventListener('click', toggleBookmarkFilter);
+
+    // Dark mode toggle (desktop & mobile)
+    function toggleDarkMode() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try {
+        localStorage.setItem('sivavaakiyam_theme', isDark ? 'dark' : 'light');
+      } catch (e) {}
+    }
+    document.getElementById('darkModeBtn').addEventListener('click', toggleDarkMode);
+    document.getElementById('darkModeBtnMobile').addEventListener('click', toggleDarkMode);
+
+    // Reset filters button & logo click
+    function resetAllFilters() {
+      state.query = '';
+      state.category = 'All';
+      state.onlyBookmarked = false;
+      state.currentPage = 1;
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      updateBookmarkUI();
+
+      tabBtns.forEach((b) => {
+        const isAll = b.dataset.category === 'All';
+        b.classList.toggle('border-gBlue', isAll);
+        b.classList.toggle('text-gBlue', isAll);
+        b.classList.toggle('dark:text-gLinkDark', isAll);
+        b.classList.toggle('border-transparent', !isAll);
+        b.classList.toggle('text-gray-600', !isAll);
+        b.classList.toggle('dark:text-gray-400', !isAll);
+      });
+
+      renderVerses();
+    }
+    document.getElementById('resetFiltersBtn').addEventListener('click', resetAllFilters);
+    document.getElementById('logoResetBtn').addEventListener('click', (e) => {
+      e.preventDefault();
+      resetAllFilters();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Pagination clicks
+    paginationControls.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-page]');
+      if (!btn || btn.disabled) return;
+      const targetPage = Number(btn.dataset.page);
+      if (targetPage >= 1) {
+        state.currentPage = targetPage;
+        renderVerses();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+
+    // Delegated events inside verses container (Copy, Bookmark, Commentary Toggle, Modal)
+    versesContainer.addEventListener('click', (e) => {
+      const copyBtn = e.target.closest('[data-copy]');
+      if (copyBtn) {
+        const id = Number(copyBtn.dataset.copy);
+        const verse = VERSES.find((v) => v.id === id);
+        if (verse) copyVerseText(verse);
+        return;
+      }
+
+      const bookmarkBtn = e.target.closest('[data-bookmark]');
+      if (bookmarkBtn) {
+        const id = Number(bookmarkBtn.dataset.bookmark);
+        if (state.bookmarks.includes(id)) {
+          state.bookmarks = state.bookmarks.filter((n) => n !== id);
+          showToast(`Removed Verse ${id} from Saved`);
+        } else {
+          state.bookmarks.push(id);
+          showToast(`Saved Verse ${id}`);
+        }
+        saveBookmarks();
+        renderVerses();
+        return;
+      }
+
+      const uraBtn = e.target.closest('[data-toggle-ura]');
+      if (uraBtn) {
+        const id = Number(uraBtn.dataset.toggleUra);
+        if (state.expandedCommentaries.has(id)) {
+          state.expandedCommentaries.delete(id);
+        } else {
+          state.expandedCommentaries.add(id);
+        }
+        renderVerses();
+        return;
+      }
+
+      const modalBtn = e.target.closest('[data-open-modal]');
+      if (modalBtn) {
+        const id = Number(modalBtn.dataset.openModal);
+        openReadingModal(id);
+      }
+    });
+
+    // Modal sequential navigation
+    modalBody.addEventListener('click', (e) => {
+      const navBtn = e.target.closest('[data-modal-nav]');
+      if (!navBtn || navBtn.disabled) return;
+      const nextId = Number(navBtn.dataset.modalNav);
+      if (nextId) {
+        openReadingModal(nextId);
+      }
+    });
+
+    // Quick Jump to Verse pills (handles switching between Page 1 & Page 2 automatically)
+    quickJumpGrid.addEventListener('click', (e) => {
+      const pill = e.target.closest('[data-jump]');
+      if (!pill) return;
+      const id = Number(pill.dataset.jump);
+      const targetPage = Math.ceil(id / PER_PAGE);
+
+      // Clear blocking filters if the verse isn't in the current filtered set
+      const inCurrentFilter = getFilteredVerses().some((v) => v.id === id);
+      if (!inCurrentFilter) {
+        resetAllFilters();
+      }
+
+      if (state.currentPage !== targetPage) {
+        state.currentPage = targetPage;
+        renderVerses();
+      }
+
+      const target = document.getElementById(`verse-${id}`);
+      if (target) {
+        const headerOffset = 135;
+        const y = target.getBoundingClientRect().top + window.scrollY - headerOffset;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+        target.classList.remove('verse-highlight');
+        void target.offsetWidth; // trigger reflow
+        target.classList.add('verse-highlight');
+      }
+    });
+
+    // "People Also Ask" accordion
+    document.querySelectorAll('.paa-trigger').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.closest('.paa-item');
+        const content = item.querySelector('.paa-content');
+        const chevron = item.querySelector('.paa-chevron');
+        const isHidden = content.classList.contains('hidden');
+
+        content.classList.toggle('hidden', !isHidden);
+        chevron.classList.toggle('rotate-180', isHidden);
+      });
+    });
+
+    // Modal close handlers
+    closeModalBtn.addEventListener('click', closeReadingModal);
+    readingModal.addEventListener('click', (e) => {
+      if (e.target === readingModal) closeReadingModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !readingModal.classList.contains('hidden')) {
+        closeReadingModal();
+      }
+    });
+
+    // =========================================================================
+    // 7. INITIALIZE APP
+    // =========================================================================
+    updateCategoryCounts();
+    updateBookmarkUI();
+    renderVerses();
+  </script>
+</body>
+</html>
